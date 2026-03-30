@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EliteCommerce | E-commerce Consulting</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --navy:    #0a0f1e;
+      --navy2:   #0d1530;
+      --navy3:   #111b40;
+      --blue:    #1e3a8a;
+      --accent:  #3b82f6;
+      --gold:    #c9a84c;
+      --gold2:   #e8c96d;
+      --white:   #f8fafc;
+      --muted:   #94a3b8;
+      --card:    #111b40cc;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 1000; opacity: .45;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-mono    { font-family: 'Space Mono', monospace; }
+
+    /* ── GOLD GRADIENT TEXT ── */
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 50%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── BLUE GLOW ── */
+    .blue-glow { text-shadow: 0 0 40px rgba(59,130,246,0.4); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(10,15,30,0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(59,130,246,0.2);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .nav-link {
+      position: relative; font-size: .875rem; font-weight: 500;
+      color: rgba(248,250,252,0.75); letter-spacing: .04em;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--gold); transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    .nav-link:hover { color: var(--white); }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      border: 1px solid rgba(59,130,246,0.5);
+      color: white; font-weight: 600; letter-spacing: .05em;
+      padding: .75rem 2rem; border-radius: 2px;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover { box-shadow: 0 0 30px rgba(59,130,246,0.5); transform: translateY(-1px); }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy); font-weight: 700; letter-spacing: .08em;
+      padding: 1rem 2.5rem; border-radius: 2px;
+      transition: all 0.3s; text-transform: uppercase; font-size: .875rem;
+    }
+    .btn-gold:hover { box-shadow: 0 0 40px rgba(201,168,76,0.5); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid rgba(59,130,246,0.6);
+      color: var(--accent); font-weight: 600; letter-spacing: .05em;
+      padding: .75rem 2rem; border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      background: rgba(59,130,246,0.1);
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(59,130,246,0.2);
+    }
+
+    /* ── HERO ── */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(30,58,138,0.7) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 90% 50%, rgba(59,130,246,0.15) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0f1e 0%, #0d1530 50%, #0a0f1e 100%);
+    }
+
+    /* ── GRID LINES ── */
+    .grid-lines {
+      background-image:
+        linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    /* ── PLATFORM CARDS ── */
+    .platform-card {
+      background: rgba(17,27,64,0.6);
+      border: 1px solid rgba(59,130,246,0.15);
+      backdrop-filter: blur(10px);
+      transition: all 0.4s;
+      position: relative; overflow: hidden;
+    }
+    .platform-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(59,130,246,0.1), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .platform-card:hover {
+      border-color: rgba(59,130,246,0.5);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(59,130,246,0.15);
+    }
+    .platform-card:hover::before { opacity: 1; }
+
+    /* ── SERVICE CARDS ── */
+    .service-card {
+      background: rgba(13,21,48,0.8);
+      border: 1px solid rgba(59,130,246,0.12);
+      border-top: 3px solid transparent;
+      transition: all 0.4s;
+      position: relative;
+    }
+    .service-card:hover {
+      border-top-color: var(--gold);
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      background: rgba(17,27,64,0.9);
+    }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-card {
+      background: rgba(13,21,48,0.9);
+      border: 1px solid rgba(59,130,246,0.15);
+      overflow: hidden; transition: all 0.4s;
+    }
+    .portfolio-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      border-color: rgba(201,168,76,0.4);
+    }
+    .portfolio-card img { transition: transform 0.6s ease; }
+    .portfolio-card:hover img { transform: scale(1.05); }
+    .portfolio-overlay {
+      background: linear-gradient(0deg, rgba(10,15,30,0.95) 0%, rgba(10,15,30,0.6) 60%, transparent 100%);
+    }
+
+    /* ── TESTIMONIAL CARDS ── */
+    .testimonial-card {
+      background: rgba(13,21,48,0.8);
+      border: 1px solid rgba(59,130,246,0.15);
+      transition: all 0.4s;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(59,130,246,0.4);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      transform: translateY(-4px);
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: .7rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--accent); opacity: .8;
+    }
+
+    /* ── DIVIDER ── */
+    .gold-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+    }
+
+    /* ── STAT BADGES ── */
+    .stat-badge {
+      background: rgba(30,58,138,0.3);
+      border: 1px solid rgba(59,130,246,0.25);
+      border-radius: 4px;
+    }
+
+    /* ── TOOL PILLS ── */
+    .tool-pill {
+      background: rgba(17,27,64,0.8);
+      border: 1px solid rgba(59,130,246,0.25);
+      border-radius: 2px; transition: all 0.3s;
+    }
+    .tool-pill:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.1);
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-bg {
+      background:
+        radial-gradient(ellipse 70% 80% at 50% 50%, rgba(30,58,138,0.5) 0%, transparent 70%),
+        linear-gradient(180deg, var(--navy2), var(--navy3));
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    @keyframes pulse-border {
+      0%, 100% { border-color: rgba(59,130,246,0.2); }
+      50%       { border-color: rgba(59,130,246,0.5); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .animate-fadeup { animation: fadeUp 0.8s ease forwards; }
+    .animate-float  { animation: float 4s ease-in-out infinite; }
+    .delay-1 { animation-delay: .15s; }
+    .delay-2 { animation-delay: .30s; }
+    .delay-3 { animation-delay: .45s; }
+    .delay-4 { animation-delay: .60s; }
+
+    .shimmer-text {
+      background: linear-gradient(120deg, var(--gold) 20%, var(--gold2) 50%, var(--gold) 80%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+    /* ── MOBILE MENU ── */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+
+    /* ── SLIDER ── */
+    .testimonial-slider { overflow: hidden; }
+    .testimonial-track {
+      display: flex; transition: transform 0.5s cubic-bezier(0.25,0.1,0.25,1);
+    }
+    .testimonial-slide {
+      min-width: 100%; padding: 0 .5rem;
+    }
+    @media (min-width: 768px) { .testimonial-slide { min-width: 50%; } }
+    @media (min-width: 1024px){ .testimonial-slide { min-width: 33.333%; } }
+
+    .slider-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(59,130,246,0.3); transition: all 0.3s; cursor: pointer;
+    }
+    .slider-dot.active { background: var(--accent); transform: scale(1.4); }
+
+    /* Horizontal rule accent */
+    .hr-accent {
+      border: none; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════ -->
+<nav id="navbar" class="px-6 py-5">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3">
+      <div class="w-9 h-9 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center border border-blue-500/30" style="clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)">
+        <span class="font-mono font-bold text-xs text-white">EC</span>
+      </div>
+      <span class="font-display font-bold text-lg tracking-wide text-white">Elite<span class="gold-text">Commerce</span></span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#services"     class="nav-link">Services</a>
+      <a href="#portfolio"    class="nav-link">Portfolio</a>
+      <a href="#testimonials" class="nav-link">Testimonials</a>
+      <a href="#cta" class="btn-primary text-sm">
+        <span>Book a Call</span>
+      </a>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="menu-toggle" class="md:hidden text-white text-xl p-2">
+      <i class="fas fa-bars" id="menu-icon"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="flex-col gap-4 pt-5 pb-4 px-4 bg-navy/95 backdrop-blur-lg border-t border-blue-900/40 md:hidden">
+    <a href="#services"     class="nav-link py-2">Services</a>
+    <a href="#portfolio"    class="nav-link py-2">Portfolio</a>
+    <a href="#testimonials" class="nav-link py-2">Testimonials</a>
+    <a href="#cta" class="btn-primary text-sm text-center"><span>Book a Call</span></a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section class="hero-bg grid-lines min-h-screen flex items-center relative pt-24">
+
+  <!-- Decorative orbs -->
+  <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-blue-700/10 blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full bg-blue-500/8 blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 w-full py-20">
+    <div class="max-w-4xl">
+
+      <div class="section-label mb-6 animate-fadeup opacity-0">
+        ✦ E-commerce Growth Consulting
+      </div>
+
+      <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-black leading-[1.05] mb-6 animate-fadeup opacity-0 delay-1">
+        Scale Your<br/>
+        <span class="shimmer-text">E-commerce Empire</span><br/>
+        <span class="text-white">Across All Marketplaces.</span>
+      </h1>
+
+      <p class="text-lg md:text-xl text-slate-300 max-w-2xl mb-4 leading-relaxed animate-fadeup opacity-0 delay-2">
+        End-to-end account management, performance advertising, and growth strategy for brands selling on
+        <strong class="text-blue-400">Amazon, Walmart, eBay, Shopify,</strong> and <strong class="text-blue-400">TikTok Shop</strong>.
+      </p>
+
+      <p class="text-slate-400 text-sm mb-10 font-mono animate-fadeup opacity-0 delay-2">
+        Trusted by 7- & 8-figure brands across the USA & UK
+      </p>
+
+      <div class="flex flex-wrap gap-4 mb-16 animate-fadeup opacity-0 delay-3">
+        <a href="#cta" class="btn-gold font-display tracking-widest">
+          Get Your Free Audit →
+        </a>
+        <a href="#services" class="btn-outline">
+          Explore Services
+        </a>
+      </div>
+
+      <!-- Stat Row -->
+      <div class="grid grid-cols-3 gap-4 max-w-xl animate-fadeup opacity-0 delay-4">
+        <div class="stat-badge p-4 text-center">
+          <div class="font-display text-2xl font-bold gold-text">$40M+</div>
+          <div class="text-xs text-slate-400 mt-1 font-mono uppercase tracking-wider">Revenue Managed</div>
+        </div>
+        <div class="stat-badge p-4 text-center">
+          <div class="font-display text-2xl font-bold gold-text">150+</div>
+          <div class="text-xs text-slate-400 mt-1 font-mono uppercase tracking-wider">Brands Scaled</div>
+        </div>
+        <div class="stat-badge p-4 text-center">
+          <div class="font-display text-2xl font-bold gold-text">5 Mkts</div>
+          <div class="text-xs text-slate-400 mt-1 font-mono uppercase tracking-wider">Platforms Covered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+    <span class="font-mono text-xs text-slate-400 tracking-widest">SCROLL</span>
+    <div class="w-px h-12 bg-gradient-to-b from-blue-500 to-transparent"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     BIG 5 PLATFORMS
+════════════════════════════════════════════════ -->
+<section class="py-20 px-6" style="background: linear-gradient(180deg, #0a0f1e 0%, #0d1530 100%);">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14">
+      <div class="section-label mb-4">Marketplace Expertise</div>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">
+        The <span class="gold-text">Big 5</span> Platforms
+      </h2>
+      <p class="text-slate-400 mt-3 max-w-xl mx-auto">One partner. Every major channel. Unified strategy across the marketplaces that drive real revenue.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+
+      <!-- Amazon -->
+      <div class="platform-card rounded-sm p-8 flex flex-col items-center gap-4 text-center">
+        <div class="w-16 h-16 flex items-center justify-center">
+          <svg viewBox="0 0 48 48" width="56" height="56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text y="38" font-size="42" font-family="Arial">🛒</text>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-bold text-lg text-white">Amazon</div>
+          <div class="text-xs text-slate-400 mt-1 font-mono">USA · UK · CA</div>
+        </div>
+        <div class="text-xs text-blue-400 font-mono tracking-wide">FBA · Seller Central · Vendor</div>
+      </div>
+
+      <!-- Walmart -->
+      <div class="platform-card rounded-sm p-8 flex flex-col items-center gap-4 text-center">
+        <div class="w-16 h-16 flex items-center justify-center text-5xl">🔵</div>
+        <div>
+          <div class="font-display font-bold text-lg text-white">Walmart</div>
+          <div class="text-xs text-slate-400 mt-1 font-mono">WFS · DSV</div>
+        </div>
+        <div class="text-xs text-blue-400 font-mono tracking-wide">Seller Center · Connect</div>
+      </div>
+
+      <!-- Shopify -->
+      <div class="platform-card rounded-sm p-8 flex flex-col items-center gap-4 text-center">
+        <div class="w-16 h-16 flex items-center justify-center text-5xl">🛍️</div>
+        <div>
+          <div class="font-display font-bold text-lg text-white">Shopify</div>
+          <div class="text-xs text-slate-400 mt-1 font-mono">DTC · Plus · Markets</div>
+        </div>
+        <div class="text-xs text-blue-400 font-mono tracking-wide">Store Build · Migration</div>
+      </div>
+
+      <!-- eBay -->
+      <div class="platform-card rounded-sm p-8 flex flex-col items-center gap-4 text-center">
+        <div class="w-16 h-16 flex items-center justify-center text-5xl">🏷️</div>
+        <div>
+          <div class="font-display font-bold text-lg text-white">eBay</div>
+          <div class="text-xs text-slate-400 mt-1 font-mono">USA · UK · AU</div>
+        </div>
+        <div class="text-xs text-blue-400 font-mono tracking-wide">Stores · Bulk Listings</div>
+      </div>
+
+      <!-- TikTok Shop -->
+      <div class="platform-card rounded-sm p-8 flex flex-col items-center gap-4 text-center col-span-2 md:col-span-1">
+        <div class="w-16 h-16 flex items-center justify-center text-5xl">🎵</div>
+        <div>
+          <div class="font-display font-bold text-lg text-white">TikTok Shop</div>
+          <div class="text-xs text-slate-400 mt-1 font-mono">US · UK · SEA</div>
+        </div>
+        <div class="text-xs text-blue-400 font-mono tracking-wide">Affiliate · LIVE · Ads</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="hr-accent"/>
+
+
+<!-- ═══════════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════════ -->
+<section id="services" class="py-24 px-6" style="background: #0d1530;">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-16">
+      <div class="section-label mb-4">What We Do</div>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">
+        Full-Spectrum <span class="gold-text">E-commerce Services</span>
+      </h2>
+      <p class="text-slate-400 max-w-2xl mx-auto">From day-to-day account management to high-level growth engineering — we handle every layer of your marketplace operation.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- Service 1 -->
+      <div class="service-card p-8 rounded-sm">
+        <div class="flex items-start gap-5 mb-6">
+          <div class="w-14 h-14 flex items-center justify-center text-blue-400 text-2xl bg-blue-950/50 border border-blue-800/40 rounded-sm flex-shrink-0">
+            <i class="fas fa-store"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-1">Full Account Management</h3>
+            <p class="text-slate-400 text-sm font-mono tracking-wide">Amazon · Walmart · eBay · TikTok</p>
+          </div>
+        </div>
+        <p class="text-slate-300 leading-relaxed mb-6">
+          We operate as your dedicated marketplace team — handling inventory, compliance, customer communications, A+ Content, store health, and performance monitoring 24/7.
+        </p>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li class="flex gap-2 items-center"><span class="text-gold-400 text-blue-400">✦</span> Daily performance monitoring & reporting</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> Account health & compliance management</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> FBA/WFS inventory planning & replenishment</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> A+ Content, Brand Store, and EBC creation</li>
+        </ul>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card p-8 rounded-sm">
+        <div class="flex items-start gap-5 mb-6">
+          <div class="w-14 h-14 flex items-center justify-center text-blue-400 text-2xl bg-blue-950/50 border border-blue-800/40 rounded-sm flex-shrink-0">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-1">PPC & Advertising Optimization</h3>
+            <p class="text-slate-400 text-sm font-mono tracking-wide">ACOS · ROAS · TACoS Focused</p>
+          </div>
+        </div>
+        <p class="text-slate-300 leading-relaxed mb-6">
+          Data-driven advertising management that relentlessly optimizes for profitability. We cut wasted spend and scale what works — driving real ROAS improvements across every ad type.
+        </p>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> Sponsored Products, Brands & Display</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> Walmart Connect & TikTok Ads management</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> ACOS reduction & ROAS maximization strategy</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> Weekly bid adjustments & keyword harvesting</li>
+        </ul>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card p-8 rounded-sm">
+        <div class="flex items-start gap-5 mb-6">
+          <div class="w-14 h-14 flex items-center justify-center text-blue-400 text-2xl bg-blue-950/50 border border-blue-800/40 rounded-sm flex-shrink-0">
+            <i class="fas fa-search"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-1">Listing Optimization & SEO</h3>
+            <p class="text-slate-400 text-sm font-mono tracking-wide">Ranking · Conversion · Keywords</p>
+          </div>
+        </div>
+        <p class="text-slate-300 leading-relaxed mb-6">
+          Algorithm-first listing creation and optimization. We use Helium 10, Jungle Scout, and proprietary workflows to reverse-engineer top rankings and maximize organic traffic.
+        </p>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> Keyword research with Helium 10 & Keepa</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> Title, bullets, description & backend keywords</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> Image strategy & infographic direction</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> Rank tracking & competitor gap analysis</li>
+        </ul>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-card p-8 rounded-sm">
+        <div class="flex items-start gap-5 mb-6">
+          <div class="w-14 h-14 flex items-center justify-center text-blue-400 text-2xl bg-blue-950/50 border border-blue-800/40 rounded-sm flex-shrink-0">
+            <i class="fas fa-database"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-1">Bulk Data Migration</h3>
+            <p class="text-slate-400 text-sm font-mono tracking-wide">Shopify · eBay · Matrixify</p>
+          </div>
+        </div>
+        <p class="text-slate-300 leading-relaxed mb-6">
+          Complex catalog migrations handled flawlessly. Whether moving thousands of SKUs to Shopify or restructuring your eBay store, we use Matrixify and custom scripts to ensure zero data loss.
+        </p>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> Shopify store setup & product import</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> eBay bulk listing via Matrixify & file exchange</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> Platform-to-platform catalog migration</li>
+          <li class="flex gap-2 items-center"><span class="text-blue-400">✦</span> SKU mapping, variant setup & taxonomy cleanup</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="hr-accent"/>
+
+
+<!-- ═══════════════════════════════════════════════
+     PORTFOLIO
+════════════════════════════════════════════════ -->
+<section id="portfolio" class="py-24 px-6" style="background: linear-gradient(180deg, #0d1530 0%, #0a0f1e 100%);">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-16">
+      <div class="section-label mb-4">Proof of Performance</div>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">
+        Client <span class="gold-text">Case Studies</span>
+      </h2>
+      <p class="text-slate-400 max-w-2xl mx-auto">Real results from real accounts. Replace these placeholders with your own screenshots and store growth data.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Case Study 1 -->
+      <div class="portfolio-card rounded-sm">
+        <div class="relative overflow-hidden aspect-video">
+          <img src="https://via.placeholder.com/600x340/0d1530/3b82f6?text=Amazon+Dashboard+Screenshot" alt="Amazon case study" class="w-full h-full object-cover"/>
+          <div class="portfolio-overlay absolute inset-0 flex items-end p-5">
+            <span class="font-mono text-xs text-blue-300 tracking-widest uppercase">Amazon FBA</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display text-lg font-bold text-white mb-2">Home & Kitchen Brand</h3>
+          <p class="text-slate-400 text-sm mb-5">Scaled from $18K/mo to $140K/mo in 9 months through listing overhaul and full PPC restructure.</p>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-blue-950/40 p-3 rounded-sm border border-blue-900/40">
+              <div class="font-display font-bold text-base gold-text">678%</div>
+              <div class="text-xs text-slate-500 mt-1">Revenue ↑</div>
+            </div>
+            <div class="bg-blue-950/40 p-3 rounded-sm border border-blue-900/40">
+              <div class="font-display font-bold text-base gold-text">12%</div>
+              <div class="text-xs text-slate-500 mt-1">ACOS</div>
+            </div>
+            <div class="bg-blue-950/40 p-3 rounded-sm border border-blue-900/40">
+              <div class="font-display font-bold text-base gold-text">9 Mo</div>
+              <div class="text-xs text-slate-500 mt-1">Timeline</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Study 2 -->
+      <div class="portfolio-card rounded-sm">
+        <div class="relative overflow-hidden aspect-video">
+          <img src="https://via.placeholder.com/600x340/0a0f1e/6366f1?text=Shopify+Analytics+Screenshot" alt="Shopify case study" class="w-full h-full object-cover"/>
+          <div class="portfolio-overlay absolute inset-0 flex items-end p-5">
+            <span class="font-mono text-xs text-blue-300 tracking-widest uppercase">Shopify DTC</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display text-lg font-bold text-white mb-2">UK Beauty Brand</h3>
+          <p class="text-slate-400 text-sm mb-5">Migrated 4,200 SKUs to Shopify Plus and launched multi-channel strategy across Amazon UK & eBay.</p>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-blue-950/40 p-3 rounded-sm border border-blue-900/40">
+              <div class="font-display font-bold text-base gold-text">4.2K</div>
+              <div class="text-xs text-slate-500 mt-1">SKUs Migrated</div>
+            </div>
+            <div class="bg-blue-950/40 p-3 rounded-sm border border-blue-900/40">
+              <div class="font-display font-bold text-base gold-text">3.8x</div>
+              <div class="text-xs text-slate-500 mt-1">ROAS</div>
+            </div>
+            <div class="bg-blue-950/40 p-3 rounded-sm border border-blue-900/40">
+              <div class="font-display font-bold text-base gold-text">3 Ch.</div>
+              <div class="text-xs text-slate-500 mt-1">Channels Live</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Study 3 -->
+      <div class="portfolio-card rounded-sm">
+        <div class="relative overflow-hidden aspect-video">
+          <img src="https://via.placeholder.com/600x340/111b40/22d3ee?text=Walmart+Seller+Center+Screenshot" alt="Walmart case study" class="w-full h-full object-cover"/>
+          <div class="portfolio-overlay absolute inset-0 flex items-end p-5">
+            <span class="font-mono text-xs text-blue-300 tracking-widest uppercase">Walmart + TikTok Shop</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display text-lg font-bold text-white mb-2">Electronics Accessories</h3>
+          <p class="text-slate-400 text-sm mb-5">Launched and grew a Walmart Marketplace account to $55K/mo while building TikTok Shop affiliate funnel.</p>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-blue-950/40 p-3 rounded-sm border border-blue-900/40">
+              <div class="font-display font-bold text-base gold-text">$55K</div>
+              <div class="text-xs text-slate-500 mt-1">Monthly Rev</div>
+            </div>
+            <div class="bg-blue-950/40 p-3 rounded-sm border border-blue-900/40">
+              <div class="font-display font-bold text-base gold-text">220+</div>
+              <div class="text-xs text-slate-500 mt-1">Affiliates</div>
+            </div>
+            <div class="bg-blue-950/40 p-3 rounded-sm border border-blue-900/40">
+              <div class="font-display font-bold text-base gold-text">6 Mo</div>
+              <div class="text-xs text-slate-500 mt-1">Launch to Peak</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-12">
+      <p class="text-slate-500 text-sm font-mono mb-5">Replace placeholder images with your own sales screenshots &amp; store dashboards</p>
+      <a href="#cta" class="btn-outline inline-block">See More Results →</a>
+    </div>
+  </div>
+</section>
+
+<hr class="hr-accent"/>
+
+
+<!-- ═══════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════════ -->
+<section id="testimonials" class="py-24 px-6" style="background: #0a0f1e;">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-16">
+      <div class="section-label mb-4">Client Reviews</div>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">
+        What Our <span class="gold-text">Clients Say</span>
+      </h2>
+      <p class="text-slate-400 max-w-xl mx-auto">Trusted by brand owners across the USA and UK who needed a real partner — not just another agency.</p>
+    </div>
+
+    <!-- Slider Container -->
+    <div class="testimonial-slider relative">
+      <div class="testimonial-track" id="testimonial-track">
+
+        <!-- T1 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card rounded-sm p-7 h-full mx-2">
+            <div class="flex items-center gap-1 mb-4">
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+            </div>
+            <p class="text-slate-300 leading-relaxed mb-6 text-sm">
+              "Our Amazon ACOS dropped from 38% to 11% in just 60 days. The team understands PPC at a level I've never seen from any agency. Absolutely transformed our profitability."
+            </p>
+            <div class="flex items-center gap-4 pt-4 border-t border-blue-900/40">
+              <img src="https://via.placeholder.com/48x48/1e3a8a/ffffff?text=JM" alt="Client" class="rounded-full"/>
+              <div>
+                <div class="font-semibold text-white text-sm">James M.</div>
+                <div class="text-xs text-slate-500 font-mono">CEO · Home & Garden Brand · Texas, USA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- T2 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card rounded-sm p-7 h-full mx-2">
+            <div class="flex items-center gap-1 mb-4">
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+            </div>
+            <p class="text-slate-300 leading-relaxed mb-6 text-sm">
+              "They migrated our entire 3,000-product eBay store to Shopify using Matrixify without losing a single listing. The transition was seamless. Incredibly professional team."
+            </p>
+            <div class="flex items-center gap-4 pt-4 border-t border-blue-900/40">
+              <img src="https://via.placeholder.com/48x48/1e3a8a/ffffff?text=SR" alt="Client" class="rounded-full"/>
+              <div>
+                <div class="font-semibold text-white text-sm">Sophie R.</div>
+                <div class="text-xs text-slate-500 font-mono">Founder · Fashion Retailer · London, UK</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- T3 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card rounded-sm p-7 h-full mx-2">
+            <div class="flex items-center gap-1 mb-4">
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star-half-alt text-yellow-400 text-sm"></i>
+            </div>
+            <p class="text-slate-300 leading-relaxed mb-6 text-sm">
+              "We went from zero to $42K/month on Walmart Marketplace in under 6 months. The listing optimization and WFS setup were handled top to bottom. A true full-service team."
+            </p>
+            <div class="flex items-center gap-4 pt-4 border-t border-blue-900/40">
+              <img src="https://via.placeholder.com/48x48/1e3a8a/ffffff?text=DK" alt="Client" class="rounded-full"/>
+              <div>
+                <div class="font-semibold text-white text-sm">David K.</div>
+                <div class="text-xs text-slate-500 font-mono">Brand Owner · Electronics · Florida, USA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- T4 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card rounded-sm p-7 h-full mx-2">
+            <div class="flex items-center gap-1 mb-4">
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+            </div>
+            <p class="text-slate-300 leading-relaxed mb-6 text-sm">
+              "Our TikTok Shop went viral and we had zero systems in place. EliteCommerce stepped in, built our affiliate program, and we hit £60K in a single week. Phenomenal execution."
+            </p>
+            <div class="flex items-center gap-4 pt-4 border-t border-blue-900/40">
+              <img src="https://via.placeholder.com/48x48/1e3a8a/ffffff?text=AT" alt="Client" class="rounded-full"/>
+              <div>
+                <div class="font-semibold text-white text-sm">Aisha T.</div>
+                <div class="text-xs text-slate-500 font-mono">Director · Beauty Brand · Manchester, UK</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- T5 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card rounded-sm p-7 h-full mx-2">
+            <div class="flex items-center gap-1 mb-4">
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+            </div>
+            <p class="text-slate-300 leading-relaxed mb-6 text-sm">
+              "Best investment we made in 2024. The Helium 10 keyword research alone ranked us #1 for 12 high-volume terms. Our organic sales doubled in three months."
+            </p>
+            <div class="flex items-center gap-4 pt-4 border-t border-blue-900/40">
+              <img src="https://via.placeholder.com/48x48/1e3a8a/ffffff?text=RB" alt="Client" class="rounded-full"/>
+              <div>
+                <div class="font-semibold text-white text-sm">Ryan B.</div>
+                <div class="text-xs text-slate-500 font-mono">CMO · Sports Nutrition · New York, USA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- T6 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card rounded-sm p-7 h-full mx-2">
+            <div class="flex items-center gap-1 mb-4">
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <i class="fas fa-star text-yellow-400 text-sm"></i>
+            </div>
+            <p class="text-slate-300 leading-relaxed mb-6 text-sm">
+              "Working with this team feels like having an in-house director of e-commerce. They're proactive, data-driven, and always 3 steps ahead. Highly recommend for any serious brand."
+            </p>
+            <div class="flex items-center gap-4 pt-4 border-t border-blue-900/40">
+              <img src="https://via.placeholder.com/48x48/1e3a8a/ffffff?text=CW" alt="Client" class="rounded-full"/>
+              <div>
+                <div class="font-semibold text-white text-sm">Charlotte W.</div>
+                <div class="text-xs text-slate-500 font-mono">CEO · Homewares · Birmingham, UK</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Slider Controls -->
+    <div class="flex items-center justify-center gap-4 mt-8">
+      <button id="prev-btn" class="w-10 h-10 border border-blue-800/50 text-slate-400 hover:text-white hover:border-blue-500 transition-all flex items-center justify-center rounded-sm">
+        <i class="fas fa-arrow-left text-sm"></i>
+      </button>
+      <div class="flex gap-2" id="slider-dots"></div>
+      <button id="next-btn" class="w-10 h-10 border border-blue-800/50 text-slate-400 hover:text-white hover:border-blue-500 transition-all flex items-center justify-center rounded-sm">
+        <i class="fas fa-arrow-right text-sm"></i>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<hr class="hr-accent"/>
+
+
+<!-- ═══════════════════════════════════════════════
+     TRUST SIGNALS / TOOLS
+════════════════════════════════════════════════ -->
+<section class="py-20 px-6" style="background: linear-gradient(180deg, #0a0f1e 0%, #0d1530 100%);">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14">
+      <div class="section-label mb-4">Our Toolkit</div>
+      <h2 class="font-display text-3xl font-bold mb-4">
+        Industry-Leading <span class="gold-text">Tools & Expertise</span>
+      </h2>
+      <p class="text-slate-400 max-w-xl mx-auto">We don't guess — we use the most powerful data tools in e-commerce to make every decision count.</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-4 mb-16">
+      <div class="tool-pill px-6 py-3 flex items-center gap-3">
+        <i class="fas fa-rocket text-blue-400"></i>
+        <span class="font-mono text-sm font-bold text-white">Helium 10</span>
+        <span class="text-slate-500 text-xs">Keyword Research · Rank Tracking</span>
+      </div>
+      <div class="tool-pill px-6 py-3 flex items-center gap-3">
+        <i class="fas fa-chart-bar text-blue-400"></i>
+        <span class="font-mono text-sm font-bold text-white">Keepa</span>
+        <span class="text-slate-500 text-xs">Price History · Competitor Intel</span>
+      </div>
+      <div class="tool-pill px-6 py-3 flex items-center gap-3">
+        <i class="fas fa-database text-blue-400"></i>
+        <span class="font-mono text-sm font-bold text-white">Matrixify</span>
+        <span class="text-slate-500 text-xs">Bulk Data · eBay & Shopify</span>
+      </div>
+      <div class="tool-pill px-6 py-3 flex items-center gap-3">
+        <i class="fas fa-leaf text-blue-400"></i>
+        <span class="font-mono text-sm font-bold text-white">Jungle Scout</span>
+        <span class="text-slate-500 text-xs">Product Research · Sales Est.</span>
+      </div>
+      <div class="tool-pill px-6 py-3 flex items-center gap-3">
+        <i class="fas fa-bullhorn text-blue-400"></i>
+        <span class="font-mono text-sm font-bold text-white">Pacvue</span>
+        <span class="text-slate-500 text-xs">Enterprise PPC Automation</span>
+      </div>
+      <div class="tool-pill px-6 py-3 flex items-center gap-3">
+        <i class="fas fa-box text-blue-400"></i>
+        <span class="font-mono text-sm font-bold text-white">Inventory Lab</span>
+        <span class="text-slate-500 text-xs">FBA Inventory & P&L</span>
+      </div>
+    </div>
+
+    <!-- Trust Row -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 text-center">
+      <div class="p-6 border border-blue-900/40 rounded-sm bg-blue-950/20">
+        <div class="font-display text-3xl font-black gold-text mb-2">5★</div>
+        <div class="text-sm text-slate-400">Average Client Rating</div>
+      </div>
+      <div class="p-6 border border-blue-900/40 rounded-sm bg-blue-950/20">
+        <div class="font-display text-3xl font-black gold-text mb-2">USA+UK</div>
+        <div class="text-sm text-slate-400">Primary Markets Served</div>
+      </div>
+      <div class="p-6 border border-blue-900/40 rounded-sm bg-blue-950/20">
+        <div class="font-display text-3xl font-black gold-text mb-2">NDA</div>
+        <div class="text-sm text-slate-400">Full Confidentiality Offered</div>
+      </div>
+      <div class="p-6 border border-blue-900/40 rounded-sm bg-blue-950/20">
+        <div class="font-display text-3xl font-black gold-text mb-2">24/7</div>
+        <div class="text-sm text-slate-400">Account Monitoring</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="hr-accent"/>
+
+
+<!-- ═══════════════════════════════════════════════
+     CTA
+════════════════════════════════════════════════ -->
+<section id="cta" class="cta-bg py-28 px-6 relative overflow-hidden">
+  <!-- Decorative lines -->
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-600/40 to-transparent"></div>
+  <div class="absolute inset-0 grid-lines opacity-20 pointer-events-none"></div>
+
+  <!-- Glow orb -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-700/20 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-4xl mx-auto text-center relative">
+    <div class="section-label mb-6">Ready to Scale?</div>
+
+    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+      Get a <span class="shimmer-text">Free 30-Minute</span><br/>
+      Marketplace Audit
+    </h2>
+
+    <p class="text-slate-300 text-lg max-w-2xl mx-auto mb-4 leading-relaxed">
+      We'll analyze your current account health, identify revenue leaks, and show you exactly how to grow — no strings attached, no generic pitch decks.
+    </p>
+    <p class="text-slate-500 text-sm font-mono mb-12">Limited spots available each month. USA & UK brands only.</p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+      <a href="https://calendly.com/YOUR-LINK-HERE" target="_blank" class="btn-gold font-display text-base tracking-widest">
+        📞 Book My Free Audit Call
+      </a>
+      <a href="mailto:hello@yourdomain.com" class="btn-outline inline-flex items-center gap-2">
+        <i class="fas fa-envelope text-sm"></i> Send an Email
+      </a>
+    </div>
+
+    <p class="text-slate-600 text-xs font-mono">Replace the Calendly and email links above with your own contact details</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer style="background: #060b18; border-top: 1px solid rgba(30,58,138,0.25);">
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-9 h-9 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center border border-blue-500/30" style="clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)">
+            <span class="font-mono font-bold text-xs text-white">EC</span>
+          </div>
+          <span class="font-display font-bold text-lg text-white">Elite<span class="gold-text">Commerce</span></span>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed max-w-xs mb-6">
+          Full-service e-commerce consulting for high-growth brands across Amazon, Walmart, Shopify, eBay, and TikTok Shop. Serving USA & UK markets.
+        </p>
+        <!-- Social Icons -->
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 border border-blue-900/50 text-slate-500 hover:text-white hover:border-blue-500 transition-all flex items-center justify-center rounded-sm text-sm">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="#" class="w-9 h-9 border border-blue-900/50 text-slate-500 hover:text-white hover:border-blue-500 transition-all flex items-center justify-center rounded-sm text-sm">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="w-9 h-9 border border-blue-900/50 text-slate-500 hover:text-white hover:border-blue-500 transition-all flex items-center justify-center rounded-sm text-sm">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="w-9 h-9 border border-blue-900/50 text-slate-500 hover:text-white hover:border-blue-500 transition-all flex items-center justify-center rounded-sm text-sm">
+            <i class="fab fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services Links -->
+      <div>
+        <h4 class="font-mono text-xs tracking-widest text-slate-500 uppercase mb-5">Services</h4>
+        <ul class="space-y-3 text-sm text-slate-400">
+          <li><a href="#services" class="hover:text-white transition-colors">Account Management</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">PPC & Advertising</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Listing Optimization</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Data Migration</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Brand Launch</a></li>
+        </ul>
+      </div>
+
+      <!-- Company Links -->
+      <div>
+        <h4 class="font-mono text-xs tracking-widest text-slate-500 uppercase mb-5">Company</h4>
+        <ul class="space-y-3 text-sm text-slate-400">
+          <li><a href="#portfolio"    class="hover:text-white transition-colors">Case Studies</a></li>
+          <li><a href="#testimonials" class="hover:text-white transition-colors">Client Reviews</a></li>
+          <li><a href="#cta"          class="hover:text-white transition-colors">Book a Call</a></li>
+          <li><a href="mailto:hello@yourdomain.com" class="hover:text-white transition-colors">Contact Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-blue-950/60 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-slate-600 text-xs font-mono">
+        © 2025 EliteCommerce Consulting. All rights reserved.
+      </p>
+      <div class="flex items-center gap-6 text-xs text-slate-600 font-mono">
+        <span>🇺🇸 USA</span>
+        <span>🇬🇧 UK</span>
+        <span>5 Marketplaces</span>
+        <span>150+ Brands Scaled</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════ -->
+<script>
+  // ── NAV SCROLL ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ── MOBILE MENU ──
+  const toggle = document.getElementById('menu-toggle');
+  const menu   = document.getElementById('mobile-menu');
+  const icon   = document.getElementById('menu-icon');
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('open');
+    icon.className = menu.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+  });
+  menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+    menu.classList.remove('open');
+    icon.className = 'fas fa-bars';
+  }));
+
+  // ── TESTIMONIAL SLIDER ──
+  const track   = document.getElementById('testimonial-track');
+  const dotsEl  = document.getElementById('slider-dots');
+  const slides  = track.querySelectorAll('.testimonial-slide');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+
+  let slidesVisible = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+  let current = 0;
+  const total = slides.length;
+
+  function buildDots() {
+    dotsEl.innerHTML = '';
+    const pages = Math.ceil(total / slidesVisible);
+    for (let i = 0; i < pages; i++) {
+      const d = document.createElement('button');
+      d.className = 'slider-dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => goTo(i * slidesVisible));
+      dotsEl.appendChild(d);
+    }
+  }
+
+  function updateDots() {
+    const page = Math.floor(current / slidesVisible);
+    dotsEl.querySelectorAll('.slider-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === page);
+    });
+  }
+
+  function goTo(n) {
+    const maxPage = Math.floor((total - slidesVisible) / slidesVisible) * slidesVisible;
+    current = Math.max(0, Math.min(n, maxPage));
+    track.style.transform = `translateX(-${(current * 100) / slidesVisible}%)`;
+    updateDots();
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - slidesVisible));
+  nextBtn.addEventListener('click', () => goTo(current + slidesVisible));
+
+  // Auto-advance
+  let autoPlay = setInterval(() => goTo(current + slidesVisible >= total ? 0 : current + slidesVisible), 5000);
+  track.addEventListener('mouseenter', () => clearInterval(autoPlay));
+  track.addEventListener('mouseleave', () => { autoPlay = setInterval(() => goTo(current + slidesVisible >= total ? 0 : current + slidesVisible), 5000); });
+
+  window.addEventListener('resize', () => {
+    slidesVisible = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+    current = 0;
+    track.style.transform = 'translateX(0)';
+    buildDots();
+  });
+
+  buildDots();
+
+  // ── INTERSECTION OBSERVER (fade-in sections) ──
+  const fadeEls = document.querySelectorAll('.service-card, .platform-card, .portfolio-card, .testimonial-card, .stat-badge, .tool-pill');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = e.target.style.transform.replace('translateY(20px)', 'translateY(0)');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  fadeEls.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform += ' translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease, border-color 0.4s, box-shadow 0.4s, background 0.4s';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
